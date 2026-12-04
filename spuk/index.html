@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>spuk – terminal sessions that stay alive</title>
+  <meta name="description" content="Persistent terminal sessions with the handling of GNU screen and a small overlay, written in Rust.">
+  <meta property="og:title" content="spuk – terminal sessions that stay alive">
+  <meta property="og:description" content="Attach, detach, list and kill like GNU screen, plus a small overlay.">
+  <meta property="og:image" content="https://dtnprt.github.io/spuk/img/card.png">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/logo.svg" alt="spuk" width="820" height="300">
+    <p>Terminal sessions that stay alive: the handling of GNU screen, plus a small menu you can drive with the arrow keys.</p>
+    <a class="btn primary" href="#install">Install</a>
+    <a class="btn" href="https://github.com/dtnprt/spuk">GitHub</a>
+    <a class="btn" href="https://github.com/dtnprt/spuk/blob/main/docs/usage.md">Documentation</a>
+  </header>
+
+  <h2>One key: Ctrl+A</h2>
+  <pre class="term" aria-label="The spuk menu"><span class="f">╭</span><span class="p"> SPUK </span><span class="f">───────────────────────────────────────────────╮</span>
+<span class="f">│</span><span class="c">   NR  NAME  STATE      COMMAND</span>                      <span class="f">│</span>
+<span class="f">│</span><span class="p">  </span><span class="f">   1  </span><span class="b">1     </span><span class="d">detached   </span><span class="y">zsh</span>                         <span class="f">│</span>
+<span class="f">│</span><span class="sel"><span class="p"> ▸</span><span class="f">   2  </span><span class="b">vim   </span><span class="g">current    </span><span class="y">vim /tmp/foo</span>                </span><span class="f">│</span>
+<span class="f">│</span><span class="  ">  </span><span class="g">   +  new session</span>                                  <span class="f">│</span>
+<span class="f">│</span>                                                     <span class="f">│</span>
+<span class="f">│</span> <span class="btnsel"> Back </span>   Detach    Rename    Kill                   <span class="f">│</span>
+<span class="f">├─────────────────────────────────────────────────────┤</span>
+<span class="f">│</span><span class="c"> ↑↓</span><span class="d"> session  </span><span class="c"> ←→</span><span class="d"> action  </span><span class="c"> Enter</span><span class="d"> OK  </span><span class="c"> Esc</span><span class="d"> back</span>        <span class="f">│</span>
+<span class="f">│</span><span class="c"> 1-9,0</span><span class="d"> switch  </span><span class="c"> d</span><span class="d"> detach  </span><span class="c"> k</span><span class="d"> kill  </span><span class="c"> a</span><span class="d"> Ctrl+A</span>         <span class="f">│</span>
+<span class="f">╰─────────────────────────────────────────────────────╯</span></pre>
+
+  <h2>What it does</h2>
+  <div class="grid"><div class="card"><b>Survives the window</b><p>Close the terminal or lose the SSH connection: the session keeps running.</p></div><div class="card"><b>Comes back as it was</b><p>Screen, colours, window title and scrollback return on reattach.</p></div><div class="card"><b>Switch with a digit</b><p>Ctrl+A and 1 to 9 or 0 jump to the first ten sessions.</p></div><div class="card"><b>Never nested</b><p>Starting spuk inside a session opens a second one next to it and switches over.</p></div><div class="card"><b>Run a command</b><p><code>spuk vim notes.txt</code> starts a session named after the program.</p></div><div class="card"><b>Colourful</b><p>The menu comes in Monokai and keeps your screen visible behind it.</p></div></div>
+
+  <h2 id="install">Install</h2>
+  <p>spuk is a pre-release for Linux. Windows support is in the works.</p>
+  <h3>With Cargo</h3>
+  <pre><code>cargo install --git https://github.com/dtnprt/spuk</code></pre>
+  <h3>Debian and Ubuntu: build a .deb</h3>
+  <pre><code>git clone https://github.com/dtnprt/spuk &amp;&amp; cd spuk
+rustup target add x86_64-unknown-linux-musl
+packaging/deb/build.sh
+sudo apt install ./target/deb/spuk_*_amd64.deb</code></pre>
+  <h3>Binary</h3>
+  <p>Statically linked builds are on the <a href="https://github.com/dtnprt/spuk/releases">releases page</a>. They may be older than the source.</p>
+
+  <h2>Commands</h2>
+  <div class="table"><table><tr><td><code>spuk</code></td><td>new session</td></tr><tr><td><code>spuk -S name</code></td><td>new named session</td></tr><tr><td><code>spuk command …</code></td><td>new session running a command</td></tr><tr><td><code>spuk -ls</code></td><td>list sessions</td></tr><tr><td><code>spuk -r [name|number]</code></td><td>reattach</td></tr><tr><td><code>spuk -d -r name</code></td><td>detach elsewhere and attach here</td></tr><tr><td><code>spuk -d -R name</code></td><td>take over, or create</td></tr><tr><td><code>spuk -S name -X quit</code></td><td>end a session</td></tr><tr><td><code>spuk -h</code></td><td>help</td></tr></table></div>
+
+  <h2>Keys inside a session</h2>
+  <div class="table"><table><tr><td><code>Ctrl+A</code></td><td>menu</td></tr><tr><td><code>Ctrl+A d</code></td><td>detach</td></tr><tr><td><code>Ctrl+A k</code></td><td>kill the session (asks first)</td></tr><tr><td><code>Ctrl+A a</code></td><td>send Ctrl+A to the shell</td></tr><tr><td><code>Ctrl+A 1…9, 0</code></td><td>switch to session 1 to 9 or 10</td></tr></table></div>
+
+  <h2>Straight into a session over SSH</h2>
+  <p>Append this to <code>~/.zshrc</code> or <code>~/.bashrc</code> on the remote machine:</p>
+  <pre><code>if [[ $- == *i* &amp;&amp; -n $SSH_CONNECTION &amp;&amp; -z $SPUK ]] &amp;&amp; command -v spuk &gt;/dev/null; then
+    spuk -d -R default &amp;&amp; exit
+fi</code></pre>
+
+  <footer>spuk is free software under the <a href="https://github.com/dtnprt/spuk/blob/main/LICENSE">MIT license</a>.</footer>
+</div>
+</body>
+</html>

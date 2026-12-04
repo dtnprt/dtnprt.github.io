@@ -1,0 +1,37 @@
+/* Monokai, like spuk itself */
+:root {
+  --bg: #1e1f1a; --panel: #272822; --line: #49483e; --text: #f8f8f2; --dim: #b5b2a3; --comment: #75715e;
+  --pink: #f92672; --green: #a6e22e; --yellow: #e6db74; --orange: #fd971f; --purple: #ae81ff; --cyan: #66d9ef;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header { text-align: center; padding: 56px 0 16px; }
+header img { width: min(520px, 100%); height: auto; }
+header p { font-size: 21px; color: var(--dim); margin: 18px auto 26px; max-width: 34em; }
+.btn { display: inline-block; margin: 4px 6px; padding: 10px 22px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); font-weight: 600; }
+.btn:hover { text-decoration: none; border-color: var(--green); }
+.btn.primary { background: var(--green); border-color: var(--green); color: var(--panel); }
+h2 { margin: 56px 0 16px; font-size: 27px; color: var(--pink); }
+h3 { margin: 26px 0 8px; font-size: 18px; color: var(--orange); }
+pre, code { font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Consolas, monospace; }
+code { color: var(--yellow); font-size: .92em; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.45; }
+pre code { color: var(--text); font-size: inherit; }
+.term { line-height: 1.3; }
+.f { color: var(--purple); } .p { color: var(--pink); font-weight: bold; } .c { color: var(--cyan); } .g { color: var(--green); }
+.o { color: var(--orange); } .y { color: var(--yellow); } .d { color: var(--comment); } .b { font-weight: bold; }
+.sel { background: var(--line); }
+.btnsel { background: var(--green); color: var(--panel); font-weight: bold; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.card b { color: var(--green); display: block; margin-bottom: 4px; }
+.card p { margin: 0; color: var(--dim); }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { white-space: nowrap; }
+.table { overflow-x: auto; }
+footer { margin: 64px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--comment); font-size: 15px; text-align: center; }
