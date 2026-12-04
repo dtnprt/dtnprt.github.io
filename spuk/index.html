@@ -39,6 +39,9 @@
 
   <h2 id="install">Install</h2>
   <p>spuk is a pre-release for Linux. Windows support is in the works.</p>
+  <h3>One line, without root</h3>
+  <pre><code>curl -fsSL https://dtnprt.github.io/spuk/install.sh | sh</code></pre>
+  <p>It puts the binary of the newest release into <code>~/.local/bin</code> after checking its SHA-256 sum. <a href="install.sh">Read the script</a> first if you like. To remove spuk, delete that file.</p>
   <h3>With Cargo</h3>
   <pre><code>cargo install --git https://github.com/dtnprt/spuk</code></pre>
   <h3>Debian and Ubuntu: build a .deb</h3>
