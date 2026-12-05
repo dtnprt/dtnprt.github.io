@@ -25,13 +25,14 @@
   <pre class="term" aria-label="The spuk menu"><span class="f">╭</span><span class="p"> SPUK </span><span class="f">───────────────────────────────────────────────╮</span>
 <span class="f">│</span><span class="c">   NR  NAME  STATE      COMMAND</span>                      <span class="f">│</span>
 <span class="f">│</span><span class="p">  </span><span class="f">   1  </span><span class="b">1     </span><span class="d">detached   </span><span class="y">zsh</span>                         <span class="f">│</span>
-<span class="f">│</span><span class="sel"><span class="p"> ▸</span><span class="f">   2  </span><span class="b">vim   </span><span class="g">current    </span><span class="y">vim /tmp/foo</span>                </span><span class="f">│</span>
-<span class="f">│</span><span class="  ">  </span><span class="g">   +  new session</span>                                  <span class="f">│</span>
+<span class="f">│</span><span class="sel"><span class="p"> ▸</span><span class="f">   2  </span><span class="g b">vim   </span><span class="btnsel"> current </span>  <span class="y">vim /tmp/foo</span>                </span><span class="f">│</span>
+<span class="f">│</span>  <span class="g">   +  new session</span>                                  <span class="f">│</span>
 <span class="f">│</span>                                                     <span class="f">│</span>
 <span class="f">│</span> <span class="btnsel"> Back </span>   Detach    Rename    Kill                   <span class="f">│</span>
 <span class="f">├─────────────────────────────────────────────────────┤</span>
-<span class="f">│</span><span class="c"> ↑↓</span><span class="d"> session  </span><span class="c"> ←→</span><span class="d"> action  </span><span class="c"> Enter</span><span class="d"> OK  </span><span class="c"> Esc</span><span class="d"> back</span>        <span class="f">│</span>
-<span class="f">│</span><span class="c"> 1-9,0</span><span class="d"> switch   </span><span class="c">d</span><span class="d"> detach   </span><span class="c">k</span><span class="d"> kill   </span><span class="c">n</span><span class="d"> new   </span><span class="c">a</span><span class="d"> Ctrl+A</span> <span class="f">│</span>
+<span class="f">│</span><span class="c"> ↑↓</span><span class="d"> session  </span><span class="c"> ←→</span><span class="d"> action  </span><span class="c"> Enter</span><span class="d"> OK  </span><span class="c"> Esc/q</span><span class="d"> back</span>      <span class="f">│</span>
+<span class="f">│</span><span class="c"> 1-9,0</span><span class="d"> switch   </span><span class="c">n</span><span class="d"> new</span>                                <span class="f">│</span>
+<span class="f">│</span> <span class="btnsel"> current: vim </span><span class="c"> d</span><span class="d"> detach  </span><span class="c"> k</span><span class="d"> kill  </span><span class="c"> a</span><span class="d"> Ctrl+A</span>         <span class="f">│</span>
 <span class="f">╰─────────────────────────────────────────────────────╯</span></pre>
 
   <h2>What it does</h2>
@@ -59,7 +60,7 @@
   <div class="table"><table><tr><td><code>spuk</code></td><td>new session</td></tr><tr><td><code>spuk -S name</code></td><td>new named session</td></tr><tr><td><code>spuk command …</code></td><td>new session running a command</td></tr><tr><td><code>spuk -ls</code></td><td>list sessions</td></tr><tr><td><code>spuk -r [name|number]</code></td><td>reattach</td></tr><tr><td><code>spuk -d -r name</code></td><td>detach elsewhere and attach here</td></tr><tr><td><code>spuk -d -R name</code></td><td>take over, or create</td></tr><tr><td><code>spuk -S name -X quit</code></td><td>end a session</td></tr><tr><td><code>spuk -h</code></td><td>help</td></tr><tr><td><code>spuk -v</code></td><td>version</td></tr></table></div>
 
   <h2>Keys inside a session</h2>
-  <div class="table"><table><tr><td><code>Ctrl+A</code></td><td>menu</td></tr><tr><td><code>Ctrl+A d</code></td><td>detach</td></tr><tr><td><code>Ctrl+A k</code></td><td>kill the session (asks first)</td></tr><tr><td><code>Ctrl+A n</code></td><td>new session</td></tr><tr><td><code>Ctrl+A a</code></td><td>send Ctrl+A to the shell</td></tr><tr><td><code>Ctrl+A 1…9, 0</code></td><td>switch to session 1 to 9 or 10</td></tr></table></div>
+  <div class="table"><table><tr><td><code>Ctrl+A</code></td><td>menu, closed again with q or Esc</td></tr><tr><td><code>Ctrl+A d</code></td><td>detach</td></tr><tr><td><code>Ctrl+A k</code></td><td>kill the session (asks first)</td></tr><tr><td><code>Ctrl+A n</code></td><td>new session</td></tr><tr><td><code>Ctrl+A a</code></td><td>send Ctrl+A to the shell</td></tr><tr><td><code>Ctrl+A 1…9, 0</code></td><td>switch to session 1 to 9 or 10</td></tr></table></div>
 
   <h2>Straight into a session over SSH</h2>
   <h3>Linux</h3>
