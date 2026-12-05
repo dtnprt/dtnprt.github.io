@@ -21,28 +21,28 @@
     <a class="btn" href="https://github.com/dtnprt/spuk/blob/main/docs/usage.md">Documentation</a>
   </header>
 
-  <h2>One key: Ctrl+A</h2>
-  <pre class="term" aria-label="The spuk menu"><span class="f">╭</span><span class="p"> SPUK </span><span class="f">───────────────────────────────────────────────╮</span>
-<span class="f">│</span><span class="c">   NR  NAME  STATE      COMMAND</span>                      <span class="f">│</span>
-<span class="f">│</span><span class="p">  </span><span class="f">   1  </span><span class="b">1     </span><span class="d">detached   </span><span class="y">zsh</span>                         <span class="f">│</span>
-<span class="f">│</span><span class="sel"><span class="p"> ▸</span><span class="f">   2  </span><span class="g b">vim   </span><span class="btnsel"> current </span>  <span class="y">vim /tmp/foo</span>                </span><span class="f">│</span>
-<span class="f">│</span>  <span class="g">   +  new session</span>                                  <span class="f">│</span>
-<span class="f">│</span>                                                     <span class="f">│</span>
-<span class="f">│</span> <span class="btnsel"> Back </span>   Detach    Rename    Kill                   <span class="f">│</span>
-<span class="f">├─────────────────────────────────────────────────────┤</span>
-<span class="f">│</span><span class="c"> ↑↓</span><span class="d"> session  </span><span class="c"> ←→</span><span class="d"> action  </span><span class="c"> Enter</span><span class="d"> OK  </span><span class="c"> Esc/q</span><span class="d"> back</span>      <span class="f">│</span>
-<span class="f">│</span><span class="c"> 1-9,0</span><span class="d"> switch   </span><span class="c">n</span><span class="d"> new</span>                                <span class="f">│</span>
-<span class="f">│</span> <span class="btnsel"> current: vim </span><span class="c"> d</span><span class="d"> detach  </span><span class="c"> k</span><span class="d"> kill  </span><span class="c"> a</span><span class="d"> Ctrl+A</span>         <span class="f">│</span>
-<span class="f">╰─────────────────────────────────────────────────────╯</span></pre>
+  <h2>One key: Ctrl+Space</h2>
+  <pre class="term" aria-label="The spuk menu"><span class="f">╭</span><span class="p"> SPUK </span><span class="f">───────────────────────────────────────────────────────╮</span>
+<span class="f">│</span><span class="c">   NR  NAME    STATE      COMMAND</span>                            <span class="f">│</span>
+<span class="f">│</span><span class="p">  </span><span class="f">   1  </span><span class="b">build   </span><span class="o"><span class="bell">🔔</span> bell    </span><span class="y">make</span>                              <span class="f">│</span>
+<span class="f">│</span><span class="sel"><span class="p"> ▸</span><span class="f">   2  </span><span class="g b">vim     </span><span class="btnsel"> current </span>  <span class="y">vim notes.txt</span>                     </span><span class="f">│</span>
+<span class="f">│</span>  <span class="g">   +  new session</span>                                          <span class="f">│</span>
+<span class="f">│</span><span class="d">   ~/notes · started 5m ago</span>                                  <span class="f">│</span>
+<span class="f">│</span> <span class="btnsel"> Back </span>   Detach    Rename    Kill                           <span class="f">│</span>
+<span class="f">├─────────────────────────────────────────────────────────────┤</span>
+<span class="f">│</span><span class="c"> ↑↓</span><span class="d"> session  </span><span class="c">←→</span><span class="d"> action  </span><span class="c">Enter</span><span class="d"> OK  </span><span class="c">Esc/q</span><span class="d"> back</span>                 <span class="f">│</span>
+<span class="f">│</span><span class="c"> 1-9,0</span><span class="d"> switch  </span><span class="c">n</span><span class="d"> new  </span><span class="c">/</span><span class="d"> filter  </span><span class="c">Ctrl+Space again</span><span class="d"> previous</span>    <span class="f">│</span>
+<span class="f">│</span> <span class="btnsel"> current: vim </span><span class="c"> d</span><span class="d"> detach  </span><span class="c">k</span><span class="d"> kill  </span><span class="c">a</span><span class="d"> Ctrl+Space</span>               <span class="f">│</span>
+<span class="f">╰─────────────────────────────────────────────────────────────╯</span></pre>
 
   <h2>What it does</h2>
-  <div class="grid"><div class="card"><b>Survives the window</b><p>Close the terminal or lose the SSH connection: the session keeps running.</p></div><div class="card"><b>Comes back as it was</b><p>Screen, colours, window title and scrollback return on reattach.</p></div><div class="card"><b>Switch with a digit</b><p>Ctrl+A and 1 to 9 or 0 jump to the first ten sessions.</p></div><div class="card"><b>Never nested</b><p>Starting spuk inside a session opens a second one next to it and switches over.</p></div><div class="card"><b>Run a command</b><p><code>spuk vim notes.txt</code> starts a session named after the program.</p></div><div class="card"><b>Colourful</b><p>Menu and session list come in Monokai, and the menu keeps your screen visible behind it.</p></div></div>
+  <div class="grid"><div class="card"><b>Survives the window</b><p>Close the terminal or lose the SSH connection: the session keeps running.</p></div><div class="card"><b>Comes back as it was</b><p>Screen, colours, window title and scrollback return on reattach.</p></div><div class="card"><b>Switch with a digit</b><p>Ctrl+Space and 1 to 9 or 0 jump to the first ten sessions, Ctrl+Space twice to the previous one.</p></div><div class="card"><b>Never nested</b><p>Starting spuk inside a session opens a second one next to it and switches over.</p></div><div class="card"><b>Run a command</b><p><code>spuk vim notes.txt</code> starts a session named after the program.</p></div><div class="card"><b>Colourful</b><p>Menu and session list come in Monokai, and the menu keeps your screen visible behind it.</p></div><div class="card"><b>Scriptable</b><p>Type into a session from outside, wait for a result, read its screen.</p></div><div class="card"><b>Tells you</b><p>A bell or new output is marked, and a command of yours can notify you.</p></div><div class="card"><b>Look over a shoulder</b><p><code>spuk --watch name</code> shows a session without taking it over.</p></div></div>
 
   <h2 id="install">Install</h2>
-  <p>spuk is a pre-release for Linux and Windows (x86_64). Windows support is new.</p>
-  <h3>Linux: one line, without root</h3>
+  <p>spuk is a pre-release for Linux (x86_64 and ARM64) and Windows (x86_64). Windows support is new; builds for macOS are experimental.</p>
+  <h3>Linux and macOS: one line, without root</h3>
   <pre><code><span class="g">curl</span> <span class="o2">-fsSL</span> <span class="y">https://dtnprt.github.io/spuk/install.sh</span> <span class="k">|</span> <span class="g">sh</span></code></pre>
-  <p>It puts the binary of the newest release into <code>~/.local/bin</code> after checking its SHA-256 sum. <a href="install.sh">Read the script</a> first if you like. To remove spuk, delete that file.</p>
+  <p>It puts the binary of the newest release into <code>~/.local/bin</code> after checking its SHA-256 sum. <a href="install.sh">Read the script</a> first if you like. To remove spuk, delete that file; <code>spuk --update</code> fetches the newest release.</p>
   <h3>Windows: one line in PowerShell, without administrator rights</h3>
   <pre><code><span class="g">irm</span> <span class="y">https://dtnprt.github.io/spuk/install.ps1</span> <span class="k">|</span> <span class="g">iex</span></code></pre>
   <p>It puts <code>spuk.exe</code> of the newest release into <code>%LOCALAPPDATA%\Programs\spuk</code> after checking the SHA-256 sum of the download, and adds that directory to your <code>PATH</code>. <a href="install.ps1">Read the script</a> first if you like. To remove spuk, delete that directory. Use a terminal such as Windows Terminal; see the <a href="https://github.com/dtnprt/spuk/blob/main/docs/windows.md">notes on Windows</a>.</p>
@@ -54,13 +54,27 @@
 <span class="g">packaging/deb/build.sh</span>
 <span class="g">sudo</span> <span class="g">apt</span> install ./target/deb/spuk_*_amd64.deb</code></pre>
   <h3>Binary</h3>
-  <p>Statically linked Linux builds, a <code>.deb</code> and the Windows zip are on the <a href="https://github.com/dtnprt/spuk/releases">releases page</a>.</p>
+  <p>Statically linked Linux builds, <code>.deb</code> packages, the Windows zip and the macOS builds are on the <a href="https://github.com/dtnprt/spuk/releases">releases page</a>.</p>
 
   <h2>Commands</h2>
-  <div class="table"><table><tr><td><code>spuk</code></td><td>new session</td></tr><tr><td><code>spuk -S name</code></td><td>new named session</td></tr><tr><td><code>spuk command …</code></td><td>new session running a command</td></tr><tr><td><code>spuk -ls</code></td><td>list sessions</td></tr><tr><td><code>spuk -r [name|number]</code></td><td>reattach</td></tr><tr><td><code>spuk -d -r name</code></td><td>detach elsewhere and attach here</td></tr><tr><td><code>spuk -d -R name</code></td><td>take over, or create</td></tr><tr><td><code>spuk -S name -X quit</code></td><td>end a session</td></tr><tr><td><code>spuk -h</code></td><td>help</td></tr><tr><td><code>spuk -v</code></td><td>version</td></tr></table></div>
+  <div class="table"><table><tr><td><code>spuk</code></td><td>new session</td></tr><tr><td><code>spuk -S name</code></td><td>new named session</td></tr><tr><td><code>spuk command …</code></td><td>new session running a command</td></tr><tr><td><code>spuk -ls</code></td><td>list sessions</td></tr><tr><td><code>spuk -r [name|number]</code></td><td>reattach</td></tr><tr><td><code>spuk -d -r name</code></td><td>detach elsewhere and attach here</td></tr><tr><td><code>spuk -d -R name</code></td><td>take over, or create</td></tr><tr><td><code>spuk -S name -X quit</code></td><td>end a session</td></tr><tr><td><code>spuk --watch name</code></td><td>look on without taking over</td></tr><tr><td><code>spuk -ls --json</code></td><td>list for programs</td></tr><tr><td><code>spuk --update</code></td><td>install the newest release</td></tr><tr><td><code>spuk -h</code></td><td>help</td></tr><tr><td><code>spuk -v</code></td><td>version</td></tr></table></div>
 
   <h2>Keys inside a session</h2>
-  <div class="table"><table><tr><td><code>Ctrl+A</code></td><td>menu, closed again with q or Esc</td></tr><tr><td><code>Ctrl+A d</code></td><td>detach</td></tr><tr><td><code>Ctrl+A k</code></td><td>kill the session (asks first)</td></tr><tr><td><code>Ctrl+A n</code></td><td>new session</td></tr><tr><td><code>Ctrl+A a</code></td><td>send Ctrl+A to the shell</td></tr><tr><td><code>Ctrl+A 1…9, 0</code></td><td>switch to session 1 to 9 or 10</td></tr></table></div>
+  <div class="table"><table><tr><td><code>Ctrl+Space</code></td><td>menu, closed again with q or Esc</td></tr><tr><td><code>Ctrl+Space d</code></td><td>detach</td></tr><tr><td><code>Ctrl+Space k</code></td><td>kill the session (asks first)</td></tr><tr><td><code>Ctrl+Space n</code></td><td>new session</td></tr><tr><td><code>Ctrl+Space a</code></td><td>send Ctrl+Space to the shell</td></tr><tr><td><code>Ctrl+Space /</code></td><td>filter the list</td></tr><tr><td><code>Ctrl+Space Ctrl+Space</code></td><td>previous session</td></tr><tr><td><code>Ctrl+Space 1…9, 0</code></td><td>switch to session 1 to 9 or 10</td></tr></table></div>
+
+  <h2>Settings</h2>
+  <p>Optional, in <code>~/.spuk.conf</code> (Windows: <code>%USERPROFILE%\.spuk.conf</code>):</p>
+  <pre><code><span class="d"># the key of GNU screen instead of Ctrl+Space</span>
+prefix = ctrl+a
+scrollback = 10000
+<span class="d"># Linux desktop: tell me about detached sessions</span>
+notify = notify-send <span class="y">"spuk: $SPUK_SESSION" "$SPUK_EVENT"</span></code></pre>
+
+  <h2>From scripts</h2>
+  <pre><code><span class="g">spuk</span> <span class="o2">-S</span> build <span class="o2">-X</span> stuff <span class="y">'make &amp;&amp; echo build-$((1+1))-done\n'</span>
+<span class="g">spuk</span> <span class="o2">-S</span> build <span class="o2">-X</span> wait <span class="o2">-t</span> 600 text build-2-done
+<span class="g">spuk</span> <span class="o2">-S</span> build <span class="o2">-X</span> hardcopy <span class="o2">-h</span> build.txt</code></pre>
+  <p>More in the <a href="https://github.com/dtnprt/spuk/blob/main/docs/usage.md#operating-a-session-from-outside">documentation</a>.</p>
 
   <h2>Straight into a session over SSH</h2>
   <h3>Linux</h3>

@@ -22,6 +22,7 @@ code { color: var(--yellow); font-size: .92em; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.45; }
 pre code { color: var(--text); font-size: inherit; }
 .term { line-height: 1.3; }
+.bell { display: inline-block; width: 2ch; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
 .f { color: var(--purple); } .p { color: var(--pink); font-weight: bold; } .c { color: var(--cyan); } .g { color: var(--green); }
 .o { color: var(--orange); } .y { color: var(--yellow); } .d { color: var(--comment); } .b { font-weight: bold; }
 .k { color: var(--pink); } .o2 { color: var(--purple); }
