@@ -39,11 +39,12 @@
 
   <h2 id="install">Install</h2>
   <p>spuk is a pre-release for Linux and Windows (x86_64). Windows support is new.</p>
-  <h3>One line, without root</h3>
+  <h3>Linux: one line, without root</h3>
   <pre><code>curl -fsSL https://dtnprt.github.io/spuk/install.sh | sh</code></pre>
   <p>It puts the binary of the newest release into <code>~/.local/bin</code> after checking its SHA-256 sum. <a href="install.sh">Read the script</a> first if you like. To remove spuk, delete that file.</p>
-  <h3>Windows</h3>
-  <p>Take the Windows zip from the <a href="https://github.com/dtnprt/spuk/releases">releases page</a> and put <code>spuk.exe</code> into a directory in your <code>PATH</code>. Use a terminal such as Windows Terminal; see the <a href="https://github.com/dtnprt/spuk/blob/main/docs/windows.md">notes on Windows</a>.</p>
+  <h3>Windows: one line in PowerShell, without administrator rights</h3>
+  <pre><code>irm https://dtnprt.github.io/spuk/install.ps1 | iex</code></pre>
+  <p>It puts <code>spuk.exe</code> of the newest release into <code>%LOCALAPPDATA%\Programs\spuk</code> after checking the SHA-256 sum of the download, and adds that directory to your <code>PATH</code>. <a href="install.ps1">Read the script</a> first if you like. To remove spuk, delete that directory. Use a terminal such as Windows Terminal; see the <a href="https://github.com/dtnprt/spuk/blob/main/docs/windows.md">notes on Windows</a>.</p>
   <h3>With Cargo</h3>
   <pre><code>cargo install --git https://github.com/dtnprt/spuk</code></pre>
   <h3>Debian and Ubuntu: build a .deb</h3>
