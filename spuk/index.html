@@ -40,18 +40,18 @@
   <h2 id="install">Install</h2>
   <p>spuk is a pre-release for Linux and Windows (x86_64). Windows support is new.</p>
   <h3>Linux: one line, without root</h3>
-  <pre><code>curl -fsSL https://dtnprt.github.io/spuk/install.sh | sh</code></pre>
+  <pre><code><span class="g">curl</span> <span class="o2">-fsSL</span> <span class="y">https://dtnprt.github.io/spuk/install.sh</span> <span class="k">|</span> <span class="g">sh</span></code></pre>
   <p>It puts the binary of the newest release into <code>~/.local/bin</code> after checking its SHA-256 sum. <a href="install.sh">Read the script</a> first if you like. To remove spuk, delete that file.</p>
   <h3>Windows: one line in PowerShell, without administrator rights</h3>
-  <pre><code>irm https://dtnprt.github.io/spuk/install.ps1 | iex</code></pre>
+  <pre><code><span class="g">irm</span> <span class="y">https://dtnprt.github.io/spuk/install.ps1</span> <span class="k">|</span> <span class="g">iex</span></code></pre>
   <p>It puts <code>spuk.exe</code> of the newest release into <code>%LOCALAPPDATA%\Programs\spuk</code> after checking the SHA-256 sum of the download, and adds that directory to your <code>PATH</code>. <a href="install.ps1">Read the script</a> first if you like. To remove spuk, delete that directory. Use a terminal such as Windows Terminal; see the <a href="https://github.com/dtnprt/spuk/blob/main/docs/windows.md">notes on Windows</a>.</p>
   <h3>With Cargo</h3>
-  <pre><code>cargo install --git https://github.com/dtnprt/spuk</code></pre>
+  <pre><code><span class="g">cargo</span> install <span class="o2">--git</span> <span class="y">https://github.com/dtnprt/spuk</span></code></pre>
   <h3>Debian and Ubuntu: build a .deb</h3>
-  <pre><code>git clone https://github.com/dtnprt/spuk &amp;&amp; cd spuk
-rustup target add x86_64-unknown-linux-musl
-packaging/deb/build.sh
-sudo apt install ./target/deb/spuk_*_amd64.deb</code></pre>
+  <pre><code><span class="g">git</span> clone <span class="y">https://github.com/dtnprt/spuk</span> <span class="k">&amp;&amp;</span> <span class="g">cd</span> spuk
+<span class="g">rustup</span> target add x86_64-unknown-linux-musl
+<span class="g">packaging/deb/build.sh</span>
+<span class="g">sudo</span> <span class="g">apt</span> install ./target/deb/spuk_*_amd64.deb</code></pre>
   <h3>Binary</h3>
   <p>Statically linked Linux builds, a <code>.deb</code> and the Windows zip are on the <a href="https://github.com/dtnprt/spuk/releases">releases page</a>.</p>
 
@@ -64,17 +64,17 @@ sudo apt install ./target/deb/spuk_*_amd64.deb</code></pre>
   <h2>Straight into a session over SSH</h2>
   <h3>Linux</h3>
   <p>Append this to <code>~/.zshrc</code> or <code>~/.bashrc</code> on the remote machine:</p>
-  <pre><code>if [[ $- == *i* &amp;&amp; -n $SSH_CONNECTION &amp;&amp; -z $SPUK ]] &amp;&amp; command -v spuk &gt;/dev/null; then
-    spuk -d -R default &amp;&amp; exit
-fi</code></pre>
+  <pre><code><span class="k">if</span> <span class="k">[[</span> <span class="o">$-</span> == *i* <span class="k">&amp;&amp;</span> <span class="o2">-n</span> <span class="o">$SSH_CONNECTION</span> <span class="k">&amp;&amp;</span> <span class="o2">-z</span> <span class="o">$SPUK</span> <span class="k">]]</span> <span class="k">&amp;&amp;</span> <span class="g">command</span> <span class="o2">-v</span> spuk &gt;/dev/null; <span class="k">then</span>
+    <span class="g">spuk</span> <span class="o2">-d</span> <span class="o2">-R</span> default <span class="k">&amp;&amp;</span> <span class="g">exit</span>
+<span class="k">fi</span></code></pre>
   <h3>Windows: PowerShell</h3>
   <p>Append this to your PowerShell profile on the remote machine (<code>notepad $PROFILE</code>):</p>
-  <pre><code>$cli = [Environment]::GetCommandLineArgs() | Select-Object -Skip 1
-if ($env:SSH_CONNECTION -and -not $env:SPUK -and -not [Console]::IsInputRedirected -and
-    -not ($cli -match '^[-/](c|com\w*|cwa|e|ec|enc\w*|f|fi\w*|noni\w*)$') -and
-    (Get-Command spuk -ErrorAction SilentlyContinue)) {
-    spuk -d -R default
-    if ($LASTEXITCODE -eq 0) { exit }
+  <pre><code><span class="o">$cli</span> = <span class="c">[Environment]</span>::GetCommandLineArgs() <span class="k">|</span> <span class="g">Select-Object</span> <span class="o2">-Skip</span> <span class="f">1</span>
+<span class="k">if</span> (<span class="o">$env:SSH_CONNECTION</span> <span class="k">-and</span> <span class="k">-not</span> <span class="o">$env:SPUK</span> <span class="k">-and</span> <span class="k">-not</span> <span class="c">[Console]</span>::IsInputRedirected <span class="k">-and</span>
+    <span class="k">-not</span> (<span class="o">$cli</span> <span class="k">-match</span> <span class="y">'^[-/](c|com\w*|cwa|e|ec|enc\w*|f|fi\w*|noni\w*)$'</span>) <span class="k">-and</span>
+    (<span class="g">Get-Command</span> <span class="g">spuk</span> <span class="o2">-ErrorAction</span> SilentlyContinue)) {
+    <span class="g">spuk</span> <span class="o2">-d</span> <span class="o2">-R</span> default
+    <span class="k">if</span> (<span class="o">$LASTEXITCODE</span> <span class="k">-eq</span> <span class="f">0</span>) { <span class="g">exit</span> }
 }</code></pre>
   <p>OpenSSH on Windows starts <code>cmd</code> unless its <a href="https://learn.microsoft.com/windows-server/administration/openssh/openssh-server-configuration">default shell</a> is set to PowerShell. If PowerShell refuses to load the profile, allow local scripts with <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</p>
 
