@@ -62,10 +62,21 @@ sudo apt install ./target/deb/spuk_*_amd64.deb</code></pre>
   <div class="table"><table><tr><td><code>Ctrl+A</code></td><td>menu</td></tr><tr><td><code>Ctrl+A d</code></td><td>detach</td></tr><tr><td><code>Ctrl+A k</code></td><td>kill the session (asks first)</td></tr><tr><td><code>Ctrl+A n</code></td><td>new session</td></tr><tr><td><code>Ctrl+A a</code></td><td>send Ctrl+A to the shell</td></tr><tr><td><code>Ctrl+A 1…9, 0</code></td><td>switch to session 1 to 9 or 10</td></tr></table></div>
 
   <h2>Straight into a session over SSH</h2>
+  <h3>Linux</h3>
   <p>Append this to <code>~/.zshrc</code> or <code>~/.bashrc</code> on the remote machine:</p>
   <pre><code>if [[ $- == *i* &amp;&amp; -n $SSH_CONNECTION &amp;&amp; -z $SPUK ]] &amp;&amp; command -v spuk &gt;/dev/null; then
     spuk -d -R default &amp;&amp; exit
 fi</code></pre>
+  <h3>Windows: PowerShell</h3>
+  <p>Append this to your PowerShell profile on the remote machine (<code>notepad $PROFILE</code>):</p>
+  <pre><code>$cli = [Environment]::GetCommandLineArgs() | Select-Object -Skip 1
+if ($env:SSH_CONNECTION -and -not $env:SPUK -and -not [Console]::IsInputRedirected -and
+    -not ($cli -match '^[-/](c|com\w*|cwa|e|ec|enc\w*|f|fi\w*|noni\w*)$') -and
+    (Get-Command spuk -ErrorAction SilentlyContinue)) {
+    spuk -d -R default
+    if ($LASTEXITCODE -eq 0) { exit }
+}</code></pre>
+  <p>OpenSSH on Windows starts <code>cmd</code> unless its <a href="https://learn.microsoft.com/windows-server/administration/openssh/openssh-server-configuration">default shell</a> is set to PowerShell. If PowerShell refuses to load the profile, allow local scripts with <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</p>
 
   <footer>spuk is free software under the <a href="https://github.com/dtnprt/spuk/blob/main/LICENSE">MIT license</a>.</footer>
 </div>
