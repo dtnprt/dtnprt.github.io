@@ -40,7 +40,9 @@
 
   function stamp(releases) {
     var latest = releases.filter(function (r) { return !r.prerelease; })[0] || releases[0];
-    document.querySelectorAll('[data-latest]').forEach(function (el) { el.textContent = latest ? latest.tag_name.replace(/^v/, '') : 'bald'; });
+    document.querySelectorAll('[data-latest]').forEach(function (el) {
+      if (latest) { el.textContent = latest.tag_name.replace(/^v/, ''); el.parentNode.hidden = false; } else { el.parentNode.remove(); }
+    });
   }
 
   fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
