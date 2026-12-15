@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anleitung – OpenHolidayIsland</title>
+  <meta name="description" content="Installation, Spieldaten einrichten, Bedienung und Einstellungen von OpenHolidayIsland.">
+  <meta property="og:title" content="Anleitung – OpenHolidayIsland">
+  <meta property="og:description" content="Installation, Spieldaten einrichten, Bedienung und Einstellungen von OpenHolidayIsland.">
+  <meta property="og:image" content="https://dtnprt.github.io/openholidayisland/img/card.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/favicon.svg" alt=""><span>OpenHolidayIsland</span></a>
+  <a class="link" href="index.html">Start</a><a class="link on" href="anleitung.html">Anleitung</a><a class="link" href="downloads.html">Downloads</a>
+  <span class="gap"></span>
+  <a class="link" href="https://github.com/dtnprt/OpenHolidayIsland">GitHub</a>
+</div></nav>
+<div class="wrap">
+
+<h1>Anleitung</h1>
+<div class="toc">
+  <a href="#vorbereitung">Was du brauchst</a>
+  <a href="#windows">Installation unter Windows</a>
+  <a href="#linux">Installation unter Linux und macOS</a>
+  <a href="#daten">Spieldaten einrichten</a>
+  <a href="#start">Erstes Spiel</a>
+  <a href="#bedienung">Bedienung</a>
+  <a href="#oberflaechen">Moderne und originale Oberfläche</a>
+  <a href="#speichern">Speichern und Abgleichen</a>
+  <a href="#musik">Musik mit SoundFont</a>
+  <a href="#updates">Updates</a>
+  <a href="#optionen">Kommandozeile</a>
+  <a href="#android">Android (Vorschau)</a>
+  <a href="#bauen">Aus dem Quelltext bauen</a>
+  <a href="#probleme">Wenn etwas nicht geht</a>
+</div>
+
+<h2 id="vorbereitung">Was du brauchst</h2>
+<p>Das Spiel liefert <b>keine</b> Originaldaten mit. Du brauchst eine eigene Kopie von Holiday Island: ein Abbild der CD
+(<code>.iso</code>, <code>.cue</code> mit den zugehörigen <code>.bin</code>, oder <code>.mdf</code>) oder die entpackten Ordner der CD. Unterstützt sind
+die deutsche Fassung, die erweiterte deutsche Fassung (zwölf Szenarien) und die englische Fassung.</p>
+
+<h2 id="windows">Installation unter Windows</h2>
+<ol>
+  <li>Lade <code>OpenHolidayIsland-&lt;Version&gt;-win-x64-setup.exe</code> von der <a href="downloads.html">Downloadseite</a>.</li>
+  <li>Führe die Datei aus. Der Installer braucht <b>keine Administratorrechte</b> und installiert für den angemeldeten Benutzer nach
+  <code>%LOCALAPPDATA%\Programs\OpenHolidayIsland</code>. Dort kann sich das Spiel später selbst aktualisieren. Auf Wunsch legt er ein Desktop-Symbol an.</li>
+  <li>Windows meldet „Der Computer wurde durch Windows geschützt“, weil der Installer nicht signiert ist. Klicke auf „Weitere Informationen“, dann auf „Trotzdem ausführen“.</li>
+</ol>
+<h3>Die Spieldaten gleich mitnehmen</h3>
+<p>Liegen die Daten <b>neben dem Installer</b>, übernimmt er sie, sofern es noch keine gibt:</p>
+<ul>
+  <li>ein Ordner <code>cd-ext</code>, <code>cd</code> oder <code>cd-en</code> (auch in einem Unterordner <code>data</code>) wird nach <code>%APPDATA%\OpenHolidayIsland\data</code> kopiert;</li>
+  <li>sonst richtet das Spiel die Daten aus einem Abbild neben dem Installer ein (<code>.cue</code>, <code>.iso</code> oder <code>.mdf</code>; eine einzelne <code>.bin</code> genügt nicht);</li>
+  <li>gibt es nichts davon, fragt das Spiel beim ersten Start nach einem Abbild.</li>
+</ul>
+<p>Die Deinstallation lässt Spielstände, Einstellungen und Spieldaten stehen. Wer alles loswerden will, löscht danach den Ordner <code>%APPDATA%\OpenHolidayIsland</code>.</p>
+<p><b>Ohne Installer:</b> Das ZIP lässt sich überall entpacken. <code>OpenHolidayIsland.exe</code> starten, fertig.</p>
+
+<h2 id="linux">Installation unter Linux und macOS</h2>
+<pre><code>tar -xzf OpenHolidayIsland-&lt;Version&gt;-linux-x64.tar.gz
+cd OpenHolidayIsland-&lt;Version&gt;-linux-x64
+./OpenHolidayIsland</code></pre>
+<p>Die Pakete bringen die .NET-Laufzeit und SDL3 mit, ein installiertes .NET ist nicht nötig. Erprobt ist Linux (Wayland und X11); die Pakete für
+ARM64 und macOS werden gebaut, sind aber nicht getestet.</p>
+
+<h2 id="daten">Spieldaten einrichten</h2>
+<h3>Aus einem Abbild (der einfache Weg)</h3>
+<p>Startet das Spiel ohne Daten, fragt es, ob es sie aus einem Abbild der CD einrichten soll, und öffnet einen Dateidialog. Es kopiert dann nur die benötigten
+Dateien und zeigt dabei einen Fortschrittsbalken. Bei einer <code>.cue</code> werden auch die Audiospuren der erweiterten Disc übernommen
+(Musikauswahl: „CD-Track 1“ und „CD-Track 2“). Danach genügt ein Start ohne Angaben; das Abbild wird nicht mehr gebraucht.</p>
+<p>Dasselbe auf der Kommandozeile:</p>
+<pre><code>OpenHolidayIsland --import=holiday.iso</code></pre>
+
+<h3>Aus einem Ordner</h3>
+<p>Der Ordner enthält den Inhalt der CD direkt (<code>DATA</code>, <code>GRAFIK</code>, <code>SZENARIO</code>, <code>TEXTE</code>, <code>MAPS</code>, …), nicht einen Ordner darüber.
+Das Spiel nimmt den ersten Ort, den es findet:</p>
+<div class="table"><table>
+  <tr><th>Reihenfolge</th><th>Ort</th></tr>
+  <tr><td>1</td><td>Option <code>--install=PFAD</code></td></tr>
+  <tr><td>2</td><td>Umgebungsvariable <code>OPENHOLIDAYISLAND_DATA</code></td></tr>
+  <tr><td>3</td><td><code>data/cd-ext</code>, dann <code>data/cd</code> neben dem Programm oder in einem übergeordneten Ordner</td></tr>
+  <tr><td>4</td><td><code>data/cd-ext</code>, dann <code>data/cd</code> im aktuellen Arbeitsordner</td></tr>
+  <tr><td>5</td><td>Der Benutzerordner: <code>%APPDATA%\OpenHolidayIsland\data\</code> (Linux: <code>~/.local/share/OpenHolidayIsland/data/</code>) mit <code>cd-ext</code>, <code>cd</code>, <code>cd-en</code></td></tr>
+</table></div>
+<div class="note ok">Der Ordner <code>cd-ext</code> (mit der Erweiterung, Unterordner <code>UPGRADE</code>) hat Vorrang vor <code>cd</code>. Am besten legst du
+den Ordner in den Benutzerordner (Zeile 5): Er überlebt Updates und eine Neuinstallation.</div>
+
+<h2 id="start">Erstes Spiel</h2>
+<ol>
+  <li>Im Startmenü ein <b>Szenario</b> oder das Standardspiel wählen. Zu jedem Szenario gehört ein Ziel, das der Startdialog nennt.</li>
+  <li>Mit <kbd>B</kbd> das Baumenü öffnen, ein Gebäude wählen und auf der Karte setzen. Straßen mit <kbd>R</kbd>, Abreißen mit <kbd>X</kbd>.</li>
+  <li>Mit der Leertaste pausieren, mit <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> die Geschwindigkeit wählen.</li>
+  <li><kbd>F</kbd> öffnet die Finanzen (Werbung, Renovierung, Versicherung, Kredit), <kbd>M</kbd> die Übersichtskarte, <kbd>G</kbd> die Gebäudeübersicht.</li>
+  <li>Mit <kbd>F5</kbd> speichern. Das Spiel sichert auch selbst (siehe <a href="#speichern">Speichern</a>).</li>
+</ol>
+
+<h2 id="bedienung">Bedienung</h2>
+<div class="table"><table>
+  <tr><th>Eingabe</th><th>Wirkung</th></tr>
+  <tr><td>Linksklick</td><td>Knöpfe, Bauen, Information zu Feld oder Gebäude</td></tr>
+  <tr><td>Rechtsklick</td><td>Werkzeug ablegen</td></tr>
+  <tr><td>Rechte/mittlere Taste ziehen, Pfeile, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> (<kbd>Shift</kbd>: schneller)</td><td>Karte verschieben</td></tr>
+  <tr><td>Mausrad</td><td>Karte hoch/runter</td></tr>
+  <tr><td><kbd>Shift</kbd> + Mausrad, Mausrad kippen, Touchpad</td><td>Karte links/rechts</td></tr>
+  <tr><td><kbd>Strg</kbd> + Mausrad, <kbd>+</kbd> / <kbd>-</kbd>, Zwei-Finger-Zoom</td><td>Zoom (25 % bis 400 %)</td></tr>
+  <tr><td><kbd>0</kbd></td><td>Zoom 100 %</td></tr>
+  <tr><td><kbd>Q</kbd> / <kbd>E</kbd>, Kompass unten rechts</td><td>Karte drehen</td></tr>
+  <tr><td>Leertaste</td><td>Pause</td></tr>
+  <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Spielgeschwindigkeit</td></tr>
+  <tr><td><kbd>4</kbd></td><td>Vorspulen bis zur nächsten Meldung, höchstens ein Jahr (moderne Oberfläche)</td></tr>
+  <tr><td><kbd>F</kbd> / <kbd>M</kbd> / <kbd>G</kbd> / <kbd>B</kbd> / <kbd>O</kbd></td><td>Finanzen / Übersichtskarte / Gebäudeübersicht / Baumenü / Optionen</td></tr>
+  <tr><td><kbd>R</kbd> / <kbd>X</kbd> / <kbd>I</kbd></td><td>Straße / Abreißen / Information</td></tr>
+  <tr><td><kbd>L</kbd></td><td>Farbebene wechseln: Auslastung, Zustand, Anschluss, Lage (moderne Oberfläche)</td></tr>
+  <tr><td><kbd>P</kbd>, Kennzahl „Probleme“</td><td>Problemliste „Was läuft schief?“, ein Klick springt hin (moderne Oberfläche)</td></tr>
+  <tr><td><kbd>N</kbd></td><td>Minikarte ein/aus; Klick oder Ziehen springt hin (moderne Oberfläche)</td></tr>
+  <tr><td><kbd>Z</kbd></td><td>Letzten Bau-, Straßen-, Abriss- oder Geländeschritt rückgängig machen, nur am selben Spieltag (moderne Oberfläche)</td></tr>
+  <tr><td><kbd>F5</kbd></td><td>Schnellspeichern</td></tr>
+  <tr><td><kbd>F11</kbd>, <kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Vollbild ein/aus</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Fenster schließen / Werkzeug ablegen</td></tr>
+</table></div>
+<p>Auf Touchscreens schaltet sich die Fingerbedienung beim ersten Finger selbst ein: Tippen klickt, Ziehen schiebt die Karte, zwei Finger zoomen,
+langes Drücken bricht das Werkzeug ab. Sie lässt sich mit <code>--touch</code> auch am Rechner erzwingen.</p>
+
+<h2 id="oberflaechen">Moderne und originale Oberfläche</h2>
+<p>Vorgabe ist eine neue Oberfläche über der Originalkarte mit schwebenden Kennzahlen, Werkzeugdock, Baumenü mit Bildkarten, Gebäudekarte (Preis ändern,
+renovieren, abreißen), Finanzdiagrammen und einer sortierbaren Gebäudeliste. Sie nutzt Grafik und Texte des Originals, ist aber <b>nicht im Original</b>.</p>
+<p>Die originale Darstellung gibt es weiterhin: In den Optionen unter „Oberfläche“ auf „Original“ stellen. Zurück geht es in den Optionen oder auf dem
+Startbildschirm unten rechts. Nur in der neuen Oberfläche einstellbar sind die Größe von Fenstern und Knöpfen, die Darstellung der Filme (Zeilenraster,
+geglättet oder grobe Pixel), der Mausrad-Zoom und die Währung (Holiday-Credits oder DM).</p>
+
+<h2 id="speichern">Speichern und Abgleichen</h2>
+<p>Spielstände und Einstellungen liegen unter <code>%APPDATA%\OpenHolidayIsland\saves</code> (Linux: <code>~/.local/share/OpenHolidayIsland/saves</code>), die Stände im Unterordner <code>games</code>.</p>
+<ul>
+  <li><b>Auto-Save:</b> Zu jedem Monatsbeginn (<code>Autosave 1</code> ist der neueste von drei Ständen) und beim Beenden oder bei „Neues Spiel“ als <code>Autosave (Beenden)</code>. In den Optionen der neuen Oberfläche: monatlich, quartalsweise, jährlich oder aus. Ein verlorenes Spiel überschreibt nichts.</li>
+  <li><b>Abgleich zwischen Geräten</b> (nicht im Original): Mit einem <a href="https://github.com/dtnprt/campsite">Campsite</a>-Server bleiben die Stände auf mehreren Geräten gleich. In der Spielstandliste der modernen Oberfläche „Abgleich …“ wählen, die Adresse des Servers eingeben und „Gerät koppeln“; das Spiel zeigt einen Code, den du auf der Seite des Servers bestätigst. Abgeglichen wird nur der Ordner <code>games</code>. Wurde ein Stand auf zwei Geräten geändert, fragt das Spiel, welcher gilt.</li>
+</ul>
+
+<h2 id="musik">Musik mit SoundFont</h2>
+<p>Ohne weiteres spielt ein eingebauter, schlichter Synthesizer die MIDI-Titel. Besser klingt es mit einer General-MIDI-Bank im Format <b>SF2</b> (SFZ und SF3 gehen nicht).
+Lege die Datei in einen dieser Ordner:</p>
+<ul>
+  <li><code>%APPDATA%\OpenHolidayIsland\soundfonts\</code> (Linux: <code>~/.local/share/OpenHolidayIsland/soundfonts/</code>)</li>
+  <li><code>soundfonts/</code> neben dem Programm</li>
+  <li>Linux zusätzlich <code>/usr/share/soundfonts/</code> und <code>/usr/share/sounds/sf2/</code></li>
+</ul>
+<p>Die erste gefundene Bank wird benutzt; in den Optionen der neuen Oberfläche lässt sich neben „Musik“ eine andere oder der interne Klang wählen.
+Erprobt sind <a href="https://musical-artifacts.com/artifacts/1229">FluidR3</a> (151 MB) und <a href="https://github.com/mrbumpy409/GeneralUser-GS">GeneralUser GS</a> (31 MB).</p>
+
+<h2 id="updates">Updates</h2>
+<p>Beim Start sucht das Spiel in der öffentlichen Release-Liste auf GitHub nach einer neueren Version und bietet sie an. Gesendet wird dabei nichts. Das Paket wird per
+SHA-256 geprüft, die Dateien werden ausgetauscht, und bei einem Fehler bleibt die alte Fassung erhalten. Abschalten lässt sich das in den Optionen oder mit
+<code>--no-update-check</code>.</p>
+
+<h2 id="optionen">Kommandozeile</h2>
+<div class="table"><table>
+  <tr><th>Option</th><th>Wirkung</th></tr>
+  <tr><td><code>--install=PFAD</code></td><td>Datenordner (sonst wie in <a href="#daten">Spieldaten einrichten</a>)</td></tr>
+  <tr><td><code>--import=ABBILD</code></td><td>Spieldaten einmalig aus einem Abbild einrichten (<code>.iso</code>, <code>.bin</code>, <code>.cue</code>, <code>.mdf</code>), danach startet das Spiel</td></tr>
+  <tr><td><code>--import-only</code></td><td>mit <code>--import</code>: nur einrichten und beenden</td></tr>
+  <tr><td><code>--scenario=NAME</code></td><td>direkt in ein Szenario starten</td></tr>
+  <tr><td><code>--scale=N</code></td><td>feste ganzzahlige Skalierung</td></tr>
+  <tr><td><code>--fullscreen</code>, <code>--window</code></td><td>im Vollbild bzw. im Fenster starten</td></tr>
+  <tr><td><code>--nointro</code></td><td>Vorspann überspringen</td></tr>
+  <tr><td><code>--touch</code></td><td>Fingerbedienung erzwingen</td></tr>
+  <tr><td><code>--no-update-check</code></td><td>beim Start nicht nach einer neuen Version suchen</td></tr>
+  <tr><td><code>--screenshot=DATEI</code></td><td>Fensterinhalt speichern und beenden</td></tr>
+</table></div>
+
+<h2 id="android">Android (Vorschau)</h2>
+<p>Es gibt noch keine fertige APK, und die Vorschau ist auf einem Gerät noch nicht erprobt. Wer sie bauen will: <code>./build-android.sh</code> im Quelltext erzeugt eine APK
+(braucht den .NET-Workload <code>android</code> und ein Android-SDK). Bedient wird sie wie mit <code>--touch</code>. Die Spieldaten kommen per USB in den App-Ordner
+<code>Android/data/io.github.dtnprt.openholidayisland/files/OpenHolidayIsland/</code>: entweder ein Abbild (<code>.cue</code> mit <code>.bin</code>, <code>.iso</code>, <code>.mdf</code>), das beim Start eingerichtet wird,
+oder die Ordner der CD als <code>data/cd-ext</code>.</p>
+
+<h2 id="bauen">Aus dem Quelltext bauen</h2>
+<p>Gebraucht wird das <a href="https://dotnet.microsoft.com/download">.NET SDK 10</a>.</p>
+<pre><code>git clone https://github.com/dtnprt/OpenHolidayIsland.git
+cd OpenHolidayIsland
+dotnet run -c Release --project src/OpenHolidayIsland.App -- --import=holiday.iso   # beim ersten Mal; danach ohne --import
+dotnet test OpenHolidayIsland.Linux.slnf                                            # Tests
+./publish.sh linux-x64 win-x64                                                      # Pakete nach dist/ (unter Windows: ./publish.ps1)
+./installer/build.ps1                                                               # Windows-Installer (Windows mit Inno Setup)</code></pre>
+
+<h2 id="probleme">Wenn etwas nicht geht</h2>
+<h3>„Spieldaten konnten nicht aus … geladen werden“</h3>
+<p>Das Spiel findet keinen gültigen Datenordner. Richte die Daten aus einem Abbild ein (<a href="#daten">siehe oben</a>) oder gib mit <code>--install=PFAD</code> einen Ordner an, der den Inhalt der CD
+direkt enthält. Ein halb kopierter Import erscheint nicht als Ordner; er wird erst angelegt, wenn er vollständig ist.</p>
+<h3>Die Daten neu einrichten</h3>
+<p>Lösche den Ordner <code>%APPDATA%\OpenHolidayIsland\data</code> (Linux: <code>~/.local/share/OpenHolidayIsland/data</code>) und richte sie noch einmal aus dem Abbild ein. Spielstände liegen in <code>saves</code> und bleiben dabei unberührt.</p>
+<h3>Windows blockiert den Installer</h3>
+<p>Siehe <a href="#windows">Installation unter Windows</a>: „Weitere Informationen“, dann „Trotzdem ausführen“.</p>
+<h3>Etwas anderes</h3>
+<p>Fehler und Wünsche gern als <a href="https://github.com/dtnprt/OpenHolidayIsland/issues">Issue auf GitHub</a>.</p>
+<footer>
+  OpenHolidayIsland steht unter der <a href="https://github.com/dtnprt/OpenHolidayIsland/blob/main/LICENSE">GNU GPL 3 oder später</a>.
+  Holiday Island ist ein Spiel von 1996; dieses Projekt ist unabhängig und hat keine Verbindung zu den Herstellern.
+  Spieldaten, Grafiken, Töne und Filme des Originals werden nicht mitgeliefert, man braucht eine eigene Kopie.
+  Die Bilder zeigen die Grafik einer eigenen Installation.
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

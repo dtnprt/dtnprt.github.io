@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenHolidayIsland – Holiday Island neu aufgelegt</title>
+  <meta name="description" content="Neuimplementierung der Engine von Holiday Island (1996) in C# mit SDL3. Liest die Originaldaten deiner eigenen CD.">
+  <meta property="og:title" content="OpenHolidayIsland – Holiday Island neu aufgelegt">
+  <meta property="og:description" content="Neuimplementierung der Engine von Holiday Island (1996) in C# mit SDL3. Liest die Originaldaten deiner eigenen CD.">
+  <meta property="og:image" content="https://dtnprt.github.io/openholidayisland/img/card.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/favicon.svg" alt=""><span>OpenHolidayIsland</span></a>
+  <a class="link on" href="index.html">Start</a><a class="link" href="anleitung.html">Anleitung</a><a class="link" href="downloads.html">Downloads</a>
+  <span class="gap"></span>
+  <a class="link" href="https://github.com/dtnprt/OpenHolidayIsland">GitHub</a>
+</div></nav>
+<div class="wrap">
+
+<header class="hero">
+  <img class="logo" src="img/logo.svg" alt="OpenHolidayIsland" width="1210" height="250">
+  <p>Eine Neuimplementierung der Engine von <b>Holiday Island</b> (1996): Ferieninseln bauen und Gäste glücklich machen, mit den Daten deiner eigenen CD.</p>
+  <a class="btn primary" href="downloads.html">Herunterladen<span> · Version <span data-latest>…</span></span></a>
+  <a class="btn" href="anleitung.html">Anleitung</a>
+  <a class="btn" href="https://github.com/dtnprt/OpenHolidayIsland">GitHub</a>
+  <img class="shot" src="img/hero.png" alt="Eine Ferieninsel in der modernen Oberfläche" width="1024" height="768">
+</header>
+
+<h2>Was es ist</h2>
+<div class="grid">
+  <div class="card"><b>Das Spiel von damals</b><p>Die Monatsabrechnung, die Computergegner, die Szenarioziele, Ereignisse, Auktionen und Sabotage folgen dem Code des Originals, nicht einem Nachbau nach Gefühl.</p></div>
+  <div class="card"><b>Zwei Oberflächen</b><p>Wahlweise die originale Darstellung oder eine moderne mit Dock, Baumenü mit Bildkarten, Diagrammen, Zoom und Problemliste. Umschalten geht in den Optionen.</p></div>
+  <div class="card"><b>Deine Daten, deine CD</b><p>Das Projekt enthält keine Spieldaten. Das Spiel richtet sie aus einem Abbild deiner CD ein: deutsche Fassung, Erweiterung oder englische Fassung.</p></div>
+  <div class="card"><b>Läuft heute</b><p>Windows und Linux, mit Maus, Touchpad oder Touchscreen. Eine Android-Vorschau gibt es auch. Spielstände lassen sich zwischen Geräten abgleichen.</p></div>
+</div>
+
+<h2>Bilder</h2>
+<div class="grid">
+  <figure><img class="shot" src="img/build.png" alt="Baumenü" loading="lazy"><figcaption>Baumenü mit Vorschau, Preis und Kapazität</figcaption></figure>
+  <figure><img class="shot" src="img/finance.png" alt="Finanzen" loading="lazy"><figcaption>Finanzen: Werbung, Renovierung, Versicherung, Kredit</figcaption></figure>
+  <figure><img class="shot" src="img/overview.png" alt="Übersichtskarte" loading="lazy"><figcaption>Übersichtskarte mit Besitzern, Lage, Natur und Auslastung</figcaption></figure>
+  <figure><img class="shot" src="img/original.png" alt="Original-Look" loading="lazy"><figcaption>Die Oberfläche im Original-Look</figcaption></figure>
+  <figure><img class="shot" src="img/options-original.png" alt="Optionen im Original-Look" loading="lazy"><figcaption>Optionen des Originals, dazu der Schalter zur modernen Oberfläche</figcaption></figure>
+  <figure><img class="shot" src="img/english.png" alt="Englische Fassung" loading="lazy"><figcaption>Läuft auch mit den Daten der englischen Fassung</figcaption></figure>
+</div>
+
+<h2>Loslegen in drei Schritten</h2>
+<ol>
+  <li><a href="downloads.html">Installer laden</a> und ausführen (Windows) oder das Paket entpacken (Linux).</li>
+  <li>Beim ersten Start ein Abbild deiner Holiday-Island-CD wählen (<code>.iso</code>, <code>.cue</code>, <code>.mdf</code>). Das Spiel richtet die Daten selbst ein.</li>
+  <li>Ein Szenario oder das Standardspiel wählen und bauen.</li>
+</ol>
+<p>Die ausführliche <a href="anleitung.html">Anleitung</a> erklärt auch, wie der Installer die Daten gleich mitnimmt, wenn sie neben ihm liegen.</p>
+
+<footer>
+  OpenHolidayIsland steht unter der <a href="https://github.com/dtnprt/OpenHolidayIsland/blob/main/LICENSE">GNU GPL 3 oder später</a>.
+  Holiday Island ist ein Spiel von 1996; dieses Projekt ist unabhängig und hat keine Verbindung zu den Herstellern.
+  Spieldaten, Grafiken, Töne und Filme des Originals werden nicht mitgeliefert, man braucht eine eigene Kopie.
+  Die Bilder zeigen die Grafik einer eigenen Installation.
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

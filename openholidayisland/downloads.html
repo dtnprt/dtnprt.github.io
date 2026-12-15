@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads – OpenHolidayIsland</title>
+  <meta name="description" content="Installer und Pakete von OpenHolidayIsland für Windows und Linux.">
+  <meta property="og:title" content="Downloads – OpenHolidayIsland">
+  <meta property="og:description" content="Installer und Pakete von OpenHolidayIsland für Windows und Linux.">
+  <meta property="og:image" content="https://dtnprt.github.io/openholidayisland/img/card.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/favicon.svg" alt=""><span>OpenHolidayIsland</span></a>
+  <a class="link" href="index.html">Start</a><a class="link" href="anleitung.html">Anleitung</a><a class="link on" href="downloads.html">Downloads</a>
+  <span class="gap"></span>
+  <a class="link" href="https://github.com/dtnprt/OpenHolidayIsland">GitHub</a>
+</div></nav>
+<div class="wrap">
+
+<h1>Downloads</h1>
+<p>Die Pakete enthalten die .NET-Laufzeit und SDL3, aber <b>keine Spieldaten</b>: Dafür brauchst du ein Abbild deiner eigenen CD (siehe <a href="anleitung.html#daten">Spieldaten einrichten</a>).</p>
+
+<div id="releases"><div class="rel empty"><p>Lade die Liste der Versionen …</p></div></div>
+<noscript><p>Ohne JavaScript steht die Liste auf <a href="https://github.com/dtnprt/OpenHolidayIsland/releases">GitHub unter „Releases“</a>.</p></noscript>
+
+<h2>Hinweise</h2>
+<ul>
+  <li><b>Windows meldet „Der Computer wurde durch Windows geschützt“:</b> Der Installer ist nicht signiert. Über „Weitere Informationen“ und „Trotzdem ausführen“ geht es weiter.</li>
+  <li><b>Prüfsummen:</b> Zu jedem Release gehört die Datei <code>SHA256SUMS</code>. Unter Linux prüft <code>sha256sum -c SHA256SUMS --ignore-missing</code>, unter Windows <code>Get-FileHash Datei</code> in PowerShell.</li>
+  <li><b>Erprobt</b> sind Windows 11 und Linux (x64). Die Pakete für Linux-ARM64 und macOS werden mitgebaut, sind aber nicht getestet.</li>
+  <li><b>Updates:</b> Das Spiel sucht beim Start nach einer neueren Version und bietet sie an (abschaltbar, siehe <a href="anleitung.html#updates">Anleitung</a>).</li>
+  <li><b>Android:</b> Es gibt noch keine fertige APK. Eine Vorschau lässt sich <a href="anleitung.html#android">selbst bauen</a>.</li>
+</ul>
+
+<h2>Selbst bauen</h2>
+<p>Der Quelltext liegt auf <a href="https://github.com/dtnprt/OpenHolidayIsland">GitHub</a>. Wie man ihn baut, steht in der <a href="anleitung.html#bauen">Anleitung</a>.</p>
+
+<footer>
+  OpenHolidayIsland steht unter der <a href="https://github.com/dtnprt/OpenHolidayIsland/blob/main/LICENSE">GNU GPL 3 oder später</a>.
+  Holiday Island ist ein Spiel von 1996; dieses Projekt ist unabhängig und hat keine Verbindung zu den Herstellern.
+  Spieldaten, Grafiken, Töne und Filme des Originals werden nicht mitgeliefert, man braucht eine eigene Kopie.
+  Die Bilder zeigen die Grafik einer eigenen Installation.
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
