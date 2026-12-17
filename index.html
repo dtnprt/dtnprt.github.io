@@ -8,50 +8,57 @@
 <meta property="og:title" content="dtnprt – projects">
 <meta property="og:description" content="Browser editors and firmware for guitar gear, game engine reimplementations and small tools.">
 <meta property="og:image" content="https://dtnprt.github.io/img/katana.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='6' height='6' rx='1.5' fill='%23f45d22'/%3E%3Crect x='9' y='1' width='6' height='6' rx='1.5' fill='%2333d6ff'/%3E%3Crect x='1' y='9' width='6' height='6' rx='1.5' fill='%23a3e635'/%3E%3Crect x='9' y='9' width='6' height='6' rx='1.5' fill='%23c084fc'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='6' height='6' rx='1.5' fill='%23f92672'/%3E%3Crect x='9' y='1' width='6' height='6' rx='1.5' fill='%2366d9ef'/%3E%3Crect x='1' y='9' width='6' height='6' rx='1.5' fill='%23a6e22e'/%3E%3Crect x='9' y='9' width='6' height='6' rx='1.5' fill='%23ae81ff'/%3E%3C/svg%3E">
 <style>
-  :root { --bg: #111317; --card: #1a1d23; --card2: #21252c; --line: rgba(255,255,255,.09); --text: #e8eaed; --muted: #9aa0a6;
-    --accent: #f45d22; --link: #7cc4ff; --font: system-ui, "Segoe UI", "Noto Sans", Roboto, sans-serif; }
+  /* Monokai */
+  :root { --bg: #272822; --card: #2f302a; --card2: #3e3d32; --line: #49483e; --text: #f8f8f2; --muted: #a8a48f; --comment: #75715e;
+    --pink: #f92672; --orange: #fd971f; --yellow: #e6db74; --green: #a6e22e; --blue: #66d9ef; --purple: #ae81ff;
+    --accent: var(--pink); --link: var(--blue); --font: system-ui, "Segoe UI", "Noto Sans", Roboto, sans-serif;
+    --mono: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Consolas, monospace; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); }
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px 80px; }
   header { padding: 64px 0 24px; }
-  header h1 { margin: 0; font-size: 44px; letter-spacing: -.02em; }
-  header h1 span { color: var(--accent); }
+  header h1 { margin: 0; font: 700 44px/1.1 var(--mono); letter-spacing: -.02em; color: var(--green); }
+  header h1 span { color: var(--pink); }
+  header h1 small { color: var(--comment); font-size: 20px; font-weight: 400; margin-left: 10px; }
   header p { margin: 10px 0 0; color: var(--muted); font-size: 18px; max-width: 680px; }
   header nav { margin-top: 18px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); margin: 44px 0 14px; font-weight: 600; }
+  h2 { font: 600 14px var(--mono); letter-spacing: .04em; color: var(--orange); margin: 44px 0 14px; }
+  h2::before { content: "// "; color: var(--comment); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
     transition: transform .15s, border-color .15s; }
-  .card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.2); }
+  .card:hover { transform: translateY(-2px); border-color: var(--purple); }
   .card > a.shot { display: block; aspect-ratio: 1200 / 630; background: #000; overflow: hidden; }
   .card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .card > a.shot.fit { background: var(--fitbg, #000); }
   .card > a.shot.fit img { object-fit: contain; object-position: center; }
   .card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .card h3 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; }
-  .card h3 a { color: var(--text); }
+  .card h3 a { color: var(--green); }
   .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
-  .badge { font-size: 10px; font-weight: 800; letter-spacing: .12em; padding: 2px 6px 1px; border-radius: 4px; background: #ffb02e; color: #111; }
+  .badge { font-size: 10px; font-weight: 800; letter-spacing: .12em; padding: 2px 6px 1px; border-radius: 4px; background: var(--yellow); color: var(--bg); }
+  .badge.exp { background: var(--pink); color: var(--text); }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tags span { font-size: 12px; color: var(--muted); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+  .tags span { font: 12px var(--mono); color: var(--purple); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
   .links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
   .repos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
   .repos li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .repos li:hover { border-color: var(--purple); }
   .repos a { font-weight: 600; }
-  .repos .lang { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .repos .lang { color: var(--purple); font: 12px var(--mono); margin-left: 6px; }
   .repos p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-  footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+  footer { margin-top: 56px; color: var(--comment); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
   @media (max-width: 560px) { header { padding-top: 40px; } header h1 { font-size: 34px; } .grid, .repos { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>dtnprt<span>.</span></h1>
+    <h1>dtnprt<span>.</span><small>github.io</small></h1>
     <p>Open source projects: browser editors and firmware for guitar gear, reimplementations of classic game engines and small tools for the terminal.</p>
     <nav><a href="https://github.com/dtnprt">github.com/dtnprt</a><a href="https://ko-fi.com/datenpirat">ko-fi.com/datenpirat</a></nav>
   </header>
@@ -83,6 +90,15 @@
         <p>Web config and custom firmware for the M-VAVE Chocolate Plus MIDI foot controller: faster footswitches, startup screen, clearer bank display.</p>
         <div class="tags"><span>Web Bluetooth</span><span>Firmware</span></div>
         <div class="links"><a href="chocolate/">Website</a><a href="https://github.com/dtnprt/chocolate-plus-re">GitHub</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="https://github.com/dtnprt/OpenGE150"><img src="img/openge150.jpg" alt="OpenGE150 web editor in demo mode: preset list, levels and signal chain" loading="lazy"></a>
+      <div class="body">
+        <h3><a href="https://github.com/dtnprt/OpenGE150">OpenGE150</a><span class="badge exp">EXPERIMENTAL</span></h3>
+        <p>Open firmware for the Mooer GE150 multi-effects pedal: Neural Amp Modeler A2-Lite, noise gate, amp EQ, stereo cabinet IR, 32 presets, USB-MIDI, plus a web editor to load NAM models and IRs and update both chips over USB.</p>
+        <div class="tags"><span>Firmware</span><span>NAM</span><span>WebMIDI/WebHID</span><span>MIT</span></div>
+        <div class="links"><a href="https://github.com/dtnprt/OpenGE150">GitHub</a></div>
       </div>
     </article>
   </div>
@@ -133,7 +149,6 @@
 
   <h2>More on GitHub</h2>
   <ul class="repos">
-    <li><a href="https://github.com/dtnprt/OpenGE150">OpenGE150</a><span class="lang">C</span><p>Open source firmware for the Mooer GE150 supporting NAM A2-Lite profiles.</p></li>
     <li><a href="https://github.com/dtnprt/lib4speed">lib4speed</a><span class="lang">C++</span><p>An open source engine for the late-90s Need for Speed games, written from scratch in C++20 with SDL3 and OpenGL.</p></li>
     <li><a href="https://github.com/dtnprt/brutal-recomp">brutal-recomp</a><span class="lang">C</span><p>Static recompilation of Brütal Legend (GOG Linux build) to C, with a runtime for Linux and Nintendo Switch homebrew.</p></li>
     <li><a href="https://github.com/dtnprt/openbiing">openbiing</a><span class="lang">C</span><p>Open source Biing! implementation.</p></li>
@@ -154,7 +169,7 @@
   kofiWidgetOverlay.draw('datenpirat', {
     'type': 'floating-chat',
     'floating-chat.donateButton.text': 'Tip Me',
-    'floating-chat.donateButton.background-color': '#f45d22',
+    'floating-chat.donateButton.background-color': '#f92672',
     'floating-chat.donateButton.text-color': '#fff'
   });
 </script>
