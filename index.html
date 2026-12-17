@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dtnprt – projects</title>
+<meta name="description" content="Open source projects by dtnprt: browser editors and firmware for guitar gear, game engine reimplementations and small tools.">
+<meta property="og:title" content="dtnprt – projects">
+<meta property="og:description" content="Browser editors and firmware for guitar gear, game engine reimplementations and small tools.">
+<meta property="og:image" content="https://dtnprt.github.io/img/katana.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='6' height='6' rx='1.5' fill='%23f45d22'/%3E%3Crect x='9' y='1' width='6' height='6' rx='1.5' fill='%2333d6ff'/%3E%3Crect x='1' y='9' width='6' height='6' rx='1.5' fill='%23a3e635'/%3E%3Crect x='9' y='9' width='6' height='6' rx='1.5' fill='%23c084fc'/%3E%3C/svg%3E">
+<style>
+  :root { --bg: #111317; --card: #1a1d23; --card2: #21252c; --line: rgba(255,255,255,.09); --text: #e8eaed; --muted: #9aa0a6;
+    --accent: #f45d22; --link: #7cc4ff; --font: system-ui, "Segoe UI", "Noto Sans", Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px 80px; }
+  header { padding: 64px 0 24px; }
+  header h1 { margin: 0; font-size: 44px; letter-spacing: -.02em; }
+  header h1 span { color: var(--accent); }
+  header p { margin: 10px 0 0; color: var(--muted); font-size: 18px; max-width: 680px; }
+  header nav { margin-top: 18px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); margin: 44px 0 14px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .15s, border-color .15s; }
+  .card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.2); }
+  .card > a.shot { display: block; aspect-ratio: 1200 / 630; background: #000; overflow: hidden; }
+  .card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .card > a.shot.fit { background: var(--fitbg, #000); }
+  .card > a.shot.fit img { object-fit: contain; object-position: center; }
+  .card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card h3 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+  .card h3 a { color: var(--text); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .badge { font-size: 10px; font-weight: 800; letter-spacing: .12em; padding: 2px 6px 1px; border-radius: 4px; background: #ffb02e; color: #111; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tags span { font-size: 12px; color: var(--muted); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+  .links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+  .repos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+  .repos li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .repos a { font-weight: 600; }
+  .repos .lang { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .repos p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+  @media (max-width: 560px) { header { padding-top: 40px; } header h1 { font-size: 34px; } .grid, .repos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>dtnprt<span>.</span></h1>
+    <p>Open source projects: browser editors and firmware for guitar gear, reimplementations of classic game engines and small tools for the terminal.</p>
+    <nav><a href="https://github.com/dtnprt">github.com/dtnprt</a><a href="https://ko-fi.com/datenpirat">ko-fi.com/datenpirat</a></nav>
+  </header>
+
+  <h2>Guitar gear</h2>
+  <div class="grid">
+    <article class="card">
+      <a class="shot" href="katana/"><img src="img/katana.jpg" alt="KATANA MkII Web Tone Studio: amp section and signal chain" loading="lazy"></a>
+      <div class="body">
+        <h3><a href="katana/">KATANA MkII Web Tone Studio</a><span class="badge">BETA</span></h3>
+        <p>Browser editor for the BOSS Katana MkII over USB: amp, effects and signal chain, librarian with .tsl import/export, system settings. No driver, runs on Linux.</p>
+        <div class="tags"><span>Web MIDI</span><span>SysEx</span><span>GPL v3</span></div>
+        <div class="links"><a href="katana/">Open editor</a><a href="https://github.com/dtnprt/katana-web">GitHub</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="ampero/"><img src="img/ampero.jpg" alt="Ampero II web editor: preset list and effect chain" loading="lazy"></a>
+      <div class="body">
+        <h3><a href="ampero/">Ampero II Web Editor</a></h3>
+        <p>Web editor for the Hotone Ampero II Stomp and Stage: presets, effect chain, IRs and NAM captures, global settings, backup and restore.</p>
+        <div class="tags"><span>Web MIDI</span><span>Reverse engineering</span><span>MIT</span></div>
+        <div class="links"><a href="ampero/">Open editor</a><a href="https://github.com/dtnprt/ampero2-com-re">GitHub</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="chocolate/"><img src="img/chocolate.jpg" alt="Chocolate Plus tools: web config and custom firmware" loading="lazy"></a>
+      <div class="body">
+        <h3><a href="chocolate/">Chocolate Plus</a></h3>
+        <p>Web config and custom firmware for the M-VAVE Chocolate Plus MIDI foot controller: faster footswitches, startup screen, clearer bank display.</p>
+        <div class="tags"><span>Web Bluetooth</span><span>Firmware</span></div>
+        <div class="links"><a href="chocolate/">Website</a><a href="https://github.com/dtnprt/chocolate-plus-re">GitHub</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Games</h2>
+  <div class="grid">
+    <article class="card">
+      <a class="shot" href="ember/"><img src="ember/img/card.png" alt="ember-engine" loading="lazy"></a>
+      <div class="body">
+        <h3><a href="ember/">ember-engine</a></h3>
+        <p>Native C99 reimplementation of the Gen-3 GBA engine: plays your own FireRed, LeafGreen, Ruby, Sapphire and Emerald ROMs on Linux, Windows, Android and the Switch, with co-op for up to four.</p>
+        <div class="tags"><span>C99</span><span>Your own ROMs</span></div>
+        <div class="links"><a href="ember/">Website</a><a href="https://github.com/dtnprt/ember-engine">GitHub</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="openholidayisland/"><img src="openholidayisland/img/card.jpg" alt="OpenHolidayIsland" loading="lazy"></a>
+      <div class="body">
+        <h3><a href="openholidayisland/">OpenHolidayIsland</a></h3>
+        <p>Reimplementation of the Holiday Island (1996) engine in C# with SDL3. Reads the original data from your own CD. Website in German.</p>
+        <div class="tags"><span>C#</span><span>SDL3</span><span>Your own CD</span></div>
+        <div class="links"><a href="openholidayisland/">Website</a><a href="https://github.com/dtnprt/OpenHolidayIsland">GitHub</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Tools</h2>
+  <div class="grid">
+    <article class="card">
+      <a class="shot fit" href="spuk/" style="--fitbg:#272822"><img src="spuk/img/card.png" alt="spuk" loading="lazy"></a>
+      <div class="body">
+        <h3><a href="spuk/">spuk</a></h3>
+        <p>Terminal sessions that stay alive: the handling of GNU screen plus a small menu you drive with the arrow keys. Written in Rust.</p>
+        <div class="tags"><span>Rust</span><span>Terminal</span><span>MIT</span></div>
+        <div class="links"><a href="spuk/">Website</a><a href="https://github.com/dtnprt/spuk">GitHub</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="todo.txt/"><img src="todo.txt/img/hero.png" alt="todo.txt" loading="lazy"></a>
+      <div class="body">
+        <h3><a href="todo.txt/">todo.txt</a></h3>
+        <p>One task file, three apps: browser, desktop and terminal. Smart dates, notes, sub-entries, themes, git and WebDAV sync.</p>
+        <div class="tags"><span>Rust</span><span>Web app</span></div>
+        <div class="links"><a href="todo.txt/">Website</a><a href="todo.txt/app/">Web app</a><a href="https://github.com/dtnprt/todo.txt">GitHub</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2>More on GitHub</h2>
+  <ul class="repos">
+    <li><a href="https://github.com/dtnprt/OpenGE150">OpenGE150</a><span class="lang">C</span><p>Open source firmware for the Mooer GE150 supporting NAM A2-Lite profiles.</p></li>
+    <li><a href="https://github.com/dtnprt/lib4speed">lib4speed</a><span class="lang">C++</span><p>An open source engine for the late-90s Need for Speed games, written from scratch in C++20 with SDL3 and OpenGL.</p></li>
+    <li><a href="https://github.com/dtnprt/brutal-recomp">brutal-recomp</a><span class="lang">C</span><p>Static recompilation of Brütal Legend (GOG Linux build) to C, with a runtime for Linux and Nintendo Switch homebrew.</p></li>
+    <li><a href="https://github.com/dtnprt/openbiing">openbiing</a><span class="lang">C</span><p>Open source Biing! implementation.</p></li>
+    <li><a href="https://github.com/dtnprt/teufelswagen">teufelswagen</a><span class="lang">GDScript</span><p>Mad Max Micro Machines.</p></li>
+    <li><a href="https://github.com/dtnprt/indicem">indicem</a><span class="lang">HTML</span><p>Simple tile start page with theming.</p></li>
+    <li><a href="https://github.com/dtnprt/AmperoIIStompSysExReverse">AmperoIIStompSysExReverse</a><span class="lang">C#</span><p>Reverse engineering of the Hotone Ampero II Stomp SysEx protocol.</p></li>
+    <li><a href="https://github.com/dtnprt/campsite">campsite</a><span class="lang">C</span></li>
+    <li><a href="https://github.com/dtnprt/tripleplayexpand">tripleplayexpand</a><span class="lang">C++</span></li>
+    <li><a href="https://github.com/dtnprt/ZoomMultiStompMidiController">ZoomMultiStompMidiController</a><span class="lang">C++</span></li>
+    <li><a href="https://github.com/dtnprt/troubadour">troubadour</a><span class="lang">Dockerfile</span></li>
+    <li><a href="https://github.com/dtnprt/OutlookImageFromClipboardAddin">OutlookImageFromClipboardAddin</a><span class="lang">C#</span></li>
+  </ul>
+
+  <footer>Unofficial projects, not affiliated with the makers of the hardware or games. Games need your own original data.</footer>
+</div>
+<script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  kofiWidgetOverlay.draw('datenpirat', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Tip Me',
+    'floating-chat.donateButton.background-color': '#f45d22',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>
+</body>
+</html>
